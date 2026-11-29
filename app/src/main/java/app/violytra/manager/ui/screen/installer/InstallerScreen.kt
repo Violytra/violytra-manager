@@ -139,6 +139,7 @@ class InstallerScreen(
                             isCurrent = viewModel.expandedGroup == group,
                             onClick = { viewModel.expandGroup(group) },
                             steps = steps,
+                            logs = viewModel.runner.logger.logs
                         )
                     }
                 }
