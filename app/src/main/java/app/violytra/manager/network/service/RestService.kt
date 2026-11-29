@@ -1,6 +1,7 @@
 package app.violytra.manager.network.service
 
 import app.violytra.manager.network.dto.Commit
+import app.violytra.manager.network.dto.PhoenixFeed
 import app.violytra.manager.network.dto.Release
 import io.ktor.client.request.parameter
 import io.ktor.client.request.url
@@ -21,6 +22,12 @@ class RestService(
         httpService.request<List<Commit>> {
             url("https://api.github.com/repos/$repo/commits")
             parameter("page", page)
+        }
+    }
+
+    suspend fun getPhoenixFeed(feedUrl: String) = withContext(Dispatchers.IO) {
+        httpService.request<PhoenixFeed> {
+            url(feedUrl)
         }
     }
 
