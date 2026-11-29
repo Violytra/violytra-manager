@@ -40,7 +40,7 @@ class PhoenixFeedManager(
 
     companion object {
         const val TAG = "PhoenixFeedManager"
-        // TODO: replace with final Violytra-controlled Phoenix feed URL.
-        const val DEFAULT_FEED_URL = "https://assets.violytra.app/phoenix/version.json"
+        // TODO: move to final Violytra-controlled assets host when available.
+        const val DEFAULT_FEED_URL = "https://violytra.cc.cd/phoenix/version.json"
     }
 }
