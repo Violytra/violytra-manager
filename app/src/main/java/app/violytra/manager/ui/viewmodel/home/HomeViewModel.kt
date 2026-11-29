@@ -63,6 +63,19 @@ class HomeViewModel(
 
     var isInstallingPhoenix by mutableStateOf(false)
         private set
+
+    fun isPhoenixUpdateAvailable(): Boolean {
+        val channel = phoenixChannel ?: return false
+        val installed = installManager.phoenixCurrent ?: return false
+        if (channel.code <= 0) return false
+        val installedCode = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
+            installed.longVersionCode
+        } else {
+            @Suppress("DEPRECATION")
+            installed.versionCode.toLong()
+        }
+        return channel.code > installedCode
+    }
     val commits = Pager(PagingConfig(pageSize = 30)) { CommitsPagingSource(repo) }.flow.cachedIn(
         screenModelScope
     )

@@ -212,6 +212,7 @@ class HomeScreen : Screen {
                             ) {
                                 Text(
                                     text = if (viewModel.isInstallingPhoenix) stringResource(R.string.msg_installing_phoenix)
+                                    else if (viewModel.isPhoenixUpdateAvailable()) stringResource(R.string.action_update_phoenix, phoenix?.version.orEmpty())
                                     else stringResource(R.string.action_install_phoenix, phoenix?.version.orEmpty()),
                                     textAlign = TextAlign.Center,
                                     maxLines = 1,
