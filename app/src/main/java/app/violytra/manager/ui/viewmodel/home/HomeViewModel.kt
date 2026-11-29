@@ -19,12 +19,14 @@ import app.violytra.manager.domain.manager.DownloadResult
 import app.violytra.manager.domain.manager.InstallManager
 import app.violytra.manager.domain.manager.InstallMethod
 import app.violytra.manager.domain.manager.PathManager
+import app.violytra.manager.domain.manager.PhoenixFeedManager
 import app.violytra.manager.domain.manager.PreferenceManager
 import app.violytra.manager.domain.repository.RestRepository
 import app.violytra.manager.installer.Installer
 import app.violytra.manager.installer.session.SessionInstaller
 import app.violytra.manager.installer.shizuku.ShizukuInstaller
 import app.violytra.manager.installer.shizuku.ShizukuPermissions
+import app.violytra.manager.network.dto.PhoenixChannel
 import app.violytra.manager.network.dto.Release
 import app.violytra.manager.network.utils.CommitsPagingSource
 import app.violytra.manager.network.utils.dataOrNull
@@ -41,6 +43,7 @@ class HomeViewModel(
     val prefs: PreferenceManager,
     val installManager: InstallManager,
     val bundleManager: BundleManager,
+    private val phoenixFeedManager: PhoenixFeedManager,
     private val downloadManager: DownloadManager,
     private val paths: PathManager
 ) : ScreenModel {
@@ -51,6 +54,9 @@ class HomeViewModel(
     private var updateDownloadUrl by mutableStateOf<String?>(null)
     var showUpdateDialog by mutableStateOf(false)
     var isUpdating by mutableStateOf(false)
+
+    var phoenixChannel by mutableStateOf<PhoenixChannel?>(null)
+        private set
     val commits = Pager(PagingConfig(pageSize = 30)) { CommitsPagingSource(repo) }.flow.cachedIn(
         screenModelScope
     )
@@ -61,6 +67,15 @@ class HomeViewModel(
             if (runCatching { bundleManager.load(refresh = true) }.isSuccess && prefs.autoClearCache) autoClearCache()
         }
         checkForUpdate()
+        checkPhoenixFeed()
+    }
+
+    private fun checkPhoenixFeed() {
+        screenModelScope.launch {
+            runCatching { phoenixFeedManager.load() }
+                .onSuccess { phoenixChannel = phoenixFeedManager.selectedChannel() }
+                .onFailure { Log.d("HomeViewModel", "Phoenix feed unavailable: ${it.message}") }
+        }
     }
 
     fun launchMod() {
