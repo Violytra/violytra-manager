@@ -1,3 +1,10 @@
+# [1.3.0-dev.2](https://github.com/Violytra/violytra-manager/compare/v1.3.0-dev.1...v1.3.0-dev.2) (2026-11-29)
+
+
+### Features
+
+* add Phoenix feed manager and channel-aware feed DTO ([a37c2bf](https://github.com/Violytra/violytra-manager/commit/a37c2bf97b55c0763852a78336b162d6c6b1195a))
+
 # [1.3.0-dev.1](https://github.com/Violytra/violytra-manager/compare/v1.2.0...v1.3.0-dev.1) (2026-11-29)
 
 
