@@ -28,6 +28,7 @@ import cafe.adriel.voyager.navigator.currentOrThrow
 import app.violytra.manager.R
 import app.violytra.manager.domain.manager.Mirror
 import app.violytra.manager.domain.manager.PreferenceManager
+import app.violytra.manager.domain.manager.ReleaseChannel
 import app.violytra.manager.ui.components.settings.SettingsButton
 import app.violytra.manager.ui.components.settings.SettingsItemChoice
 import app.violytra.manager.ui.components.settings.SettingsSwitch
@@ -65,6 +66,17 @@ class AdvancedSettings: Screen {
                     onPrefChange = {
                         prefs.updateDuration = it
                         viewModel.updateCheckerDuration(it)
+                    }
+                )
+
+                SettingsItemChoice(
+                    label = stringResource(R.string.settings_release_channel),
+                    pref = prefs.releaseChannel,
+                    labelFactory = {
+                        ctx.getString(it.labelRes)
+                    },
+                    onPrefChange = {
+                        prefs.releaseChannel = it
                     }
                 )
 

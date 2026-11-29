@@ -120,6 +120,10 @@
     <string name="settings_dynamic_color_description">Only available on Android 12 and up</string>
     <string name="settings_theme">Theme</string>
     <string name="settings_check_updates">Check for Discord updates</string>
+    <string name="settings_release_channel">Release channel</string>
+    <string name="settings_release_channel_description">Choose stable or beta builds when available</string>
+    <string name="channel_stable">Stable</string>
+    <string name="channel_beta">Beta</string>
 
     <string name="settings_customization">Customization</string>
     <string name="settings_customization_description">Customize your Violytra installation</string>

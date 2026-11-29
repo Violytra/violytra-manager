@@ -34,6 +34,8 @@ class PreferenceManager(context: Context, paths: PathManager) :
 
     var updateDuration by enumPreference("update_duration", UpdateCheckerDuration.HOURLY)
 
+    var releaseChannel by enumPreference("release_channel", ReleaseChannel.STABLE)
+
     var moduleLocation by filePreference("module_location", paths.moduleApk)
 
     var patchBundleLocation by stringPreference("patch_bundle_location", "")
@@ -80,4 +82,9 @@ enum class Mirror(val baseUrl: String) {
 enum class InstallMethod(@StringRes val labelRes: Int) {
     DEFAULT(R.string.default_installer),
     SHIZUKU(R.string.shizuku_installer)
+}
+
+enum class ReleaseChannel(@StringRes val labelRes: Int) {
+    STABLE(R.string.channel_stable),
+    BETA(R.string.channel_beta)
 }
