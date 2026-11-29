@@ -171,6 +171,18 @@ class HomeScreen : Screen {
                                 color = LocalContentColor.current.copy(alpha = 0.5f),
                                 textAlign = TextAlign.Center
                             )
+                            val phoenixInstalled = viewModel.installManager.phoenixCurrent
+                            AnimatedVisibility(visible = phoenixInstalled != null) {
+                                Text(
+                                    text = stringResource(
+                                        R.string.version_phoenix_installed,
+                                        phoenixInstalled?.versionName.orEmpty()
+                                    ),
+                                    style = MaterialTheme.typography.labelLarge,
+                                    color = LocalContentColor.current.copy(alpha = 0.5f),
+                                    textAlign = TextAlign.Center
+                                )
+                            }
                             Button(
                                 onClick = { viewModel.downloadAndInstallPhoenix {} },
                                 enabled = !viewModel.isInstallingPhoenix,
