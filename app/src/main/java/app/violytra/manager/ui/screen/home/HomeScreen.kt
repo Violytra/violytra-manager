@@ -153,6 +153,20 @@ class HomeScreen : Screen {
                             textAlign = TextAlign.Center
                         )
                     }
+
+                    val phoenix = viewModel.phoenixChannel
+                    AnimatedVisibility(visible = phoenix != null) {
+                        Text(
+                            text = stringResource(
+                                R.string.version_phoenix,
+                                stringResource(prefs.releaseChannel.labelRes),
+                                phoenix?.version.orEmpty()
+                            ),
+                            style = MaterialTheme.typography.labelLarge,
+                            color = LocalContentColor.current.copy(alpha = 0.5f),
+                            textAlign = TextAlign.Center
+                        )
+                    }
                 }
 
                 val patchUpdateAvailable = currentVersion != null &&
