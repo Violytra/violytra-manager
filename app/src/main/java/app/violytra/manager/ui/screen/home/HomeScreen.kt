@@ -156,16 +156,35 @@ class HomeScreen : Screen {
 
                     val phoenix = viewModel.phoenixChannel
                     AnimatedVisibility(visible = phoenix != null) {
-                        Text(
-                            text = stringResource(
-                                R.string.version_phoenix,
-                                stringResource(prefs.releaseChannel.labelRes),
-                                phoenix?.version.orEmpty()
-                            ),
-                            style = MaterialTheme.typography.labelLarge,
-                            color = LocalContentColor.current.copy(alpha = 0.5f),
-                            textAlign = TextAlign.Center
-                        )
+                        Column(
+                            horizontalAlignment = Alignment.CenterHorizontally,
+                            verticalArrangement = Arrangement.spacedBy(8.dp),
+                            modifier = Modifier.fillMaxWidth()
+                        ) {
+                            Text(
+                                text = stringResource(
+                                    R.string.version_phoenix,
+                                    stringResource(prefs.releaseChannel.labelRes),
+                                    phoenix?.version.orEmpty()
+                                ),
+                                style = MaterialTheme.typography.labelLarge,
+                                color = LocalContentColor.current.copy(alpha = 0.5f),
+                                textAlign = TextAlign.Center
+                            )
+                            Button(
+                                onClick = { viewModel.downloadAndInstallPhoenix {} },
+                                enabled = !viewModel.isInstallingPhoenix,
+                                modifier = Modifier.fillMaxWidth()
+                            ) {
+                                Text(
+                                    text = if (viewModel.isInstallingPhoenix) stringResource(R.string.msg_installing_phoenix)
+                                    else stringResource(R.string.action_install_phoenix, phoenix?.version.orEmpty()),
+                                    textAlign = TextAlign.Center,
+                                    maxLines = 1,
+                                    modifier = Modifier.basicMarquee().fillMaxWidth()
+                                )
+                            }
+                        }
                     }
                 }
 

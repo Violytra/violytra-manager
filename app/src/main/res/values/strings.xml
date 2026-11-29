@@ -172,6 +172,9 @@
     <string name="version_target">Target: %1$s</string>
     <string name="version_current">Current: %1$s</string>
     <string name="version_phoenix">Phoenix %1$s: %2$s</string>
+    <string name="action_install_phoenix">Install Phoenix %1$s</string>
+    <string name="msg_installing_phoenix">Installing Phoenix…</string>
+    <string name="msg_phoenix_feed_unavailable">Phoenix feed unavailable</string>
     <string name="install_method">Install method</string>
     <string name="default_installer">PackageManager (recommended)</string>
     <string name="shizuku_installer">Shizuku</string>

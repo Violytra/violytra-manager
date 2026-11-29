@@ -3,8 +3,11 @@ package app.violytra.manager.ui.viewmodel.home
 import android.content.Context
 import android.content.Intent
 import android.net.Uri
+import android.os.Build
 import android.provider.Settings
 import android.util.Log
+import java.io.File
+import java.security.MessageDigest
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
@@ -56,6 +59,9 @@ class HomeViewModel(
     var isUpdating by mutableStateOf(false)
 
     var phoenixChannel by mutableStateOf<PhoenixChannel?>(null)
+        private set
+
+    var isInstallingPhoenix by mutableStateOf(false)
         private set
     val commits = Pager(PagingConfig(pageSize = 30)) { CommitsPagingSource(repo) }.flow.cachedIn(
         screenModelScope
@@ -151,6 +157,79 @@ class HomeViewModel(
 
             installer.installApks(silent = !isMiui, update)
         }
+    }
+
+    fun downloadAndInstallPhoenix(onProgressUpdate: (Float?) -> Unit) {
+        screenModelScope.launch {
+            val channel = phoenixChannel ?: run {
+                context.showToast(R.string.msg_phoenix_feed_unavailable)
+                return@launch
+            }
+            val artifact = Build.SUPPORTED_ABIS.firstNotNullOfOrNull { abi ->
+                channel.artifacts[abi] ?: channel.artifacts[abiToFeedKey(abi)]
+            } ?: run {
+                context.showToast(R.string.msg_phoenix_feed_unavailable)
+                return@launch
+            }
+
+            val out = File(context.cacheDir, "phoenix-${channel.version}.apk")
+            if (out.exists()) out.delete()
+            isInstallingPhoenix = true
+            val downloadResult = downloadManager.download(artifact.url, out, onProgressUpdate)
+            isInstallingPhoenix = false
+
+            if (downloadResult !is DownloadResult.Success) {
+                if (downloadResult is DownloadResult.Error) {
+                    Log.e("HomeViewModel", "Phoenix download failed: ${downloadResult.debugReason}")
+                    context.showToast(R.string.msg_download_failed)
+                }
+                return@launch
+            }
+
+            if (artifact.sha256.isNotBlank()) {
+                val actual = sha256(out)
+                if (!actual.equals(artifact.sha256, ignoreCase = true)) {
+                    out.delete()
+                    Log.e("HomeViewModel", "Phoenix sha256 mismatch: expected ${artifact.sha256} got $actual")
+                    context.showToast(R.string.msg_download_failed)
+                    return@launch
+                }
+            }
+
+            val installMethod = if (prefs.installMethod == InstallMethod.SHIZUKU && !ShizukuPermissions.waitShizukuPermissions()) {
+                context.showToast(R.string.msg_shizuku_denied)
+                InstallMethod.DEFAULT
+            } else {
+                prefs.installMethod
+            }
+
+            val installer: Installer = when (installMethod) {
+                InstallMethod.DEFAULT -> SessionInstaller(context, BuildConfig.APPLICATION_ID)
+                InstallMethod.SHIZUKU -> ShizukuInstaller(context)
+            }
+
+            installer.installApks(silent = !isMiui, out)
+        }
+    }
+
+    private fun abiToFeedKey(abi: String): String = when (abi) {
+        "arm64-v8a" -> "android-arm64"
+        "armeabi-v7a" -> "android-armv7"
+        "x86_64" -> "android-x86_64"
+        else -> abi
+    }
+
+    private fun sha256(file: File): String {
+        val digest = MessageDigest.getInstance("SHA-256")
+        file.inputStream().use { input ->
+            val buffer = ByteArray(DEFAULT_BUFFER_SIZE)
+            while (true) {
+                val read = input.read(buffer)
+                if (read < 0) break
+                digest.update(buffer, 0, read)
+            }
+        }
+        return digest.digest().joinToString("") { "%02x".format(it) }
     }
 
 }
