@@ -1,3 +1,17 @@
+# [1.2.0](https://github.com/Violytra/violytra-manager/compare/v1.1.0...v1.2.0) (2026-11-29)
+
+
+### Bug Fixes
+
+* remove duplicate label_discord string resource ([8dcfc6d](https://github.com/Violytra/violytra-manager/commit/8dcfc6d626e89fdd86c2ad33481b9a6479de7b2d))
+
+
+### Features
+
+* add Discord and Website links to About screen ([413edda](https://github.com/Violytra/violytra-manager/commit/413edda4885a6ed8b24dca6545249f78d21a991c))
+* add Violytra tagline to about screen ([75defe6](https://github.com/Violytra/violytra-manager/commit/75defe68c08559e7e289cd1008af856eb22cc6f1))
+* **installer:** show logs console in step group dropdowns ([14a3026](https://github.com/Violytra/violytra-manager/commit/14a3026259361afe58c5ee4eef9aa5010a59b25b))
+
 # [1.1.0](https://github.com/Violytra/violytra-manager/compare/v1.0.8...v1.1.0) (2026-11-16)
 
 
