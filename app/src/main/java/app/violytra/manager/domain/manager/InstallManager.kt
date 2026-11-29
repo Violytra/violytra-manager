@@ -19,9 +19,11 @@ class InstallManager(
 ) {
 
     var current by mutableStateOf<PackageInfo?>(null)
+    var phoenixCurrent by mutableStateOf<PackageInfo?>(null)
 
     init {
         getInstalled()
+        getPhoenixInstalled()
     }
 
     fun getInstalled() {
@@ -41,6 +43,25 @@ class InstallManager(
                         prefs.packageName.ifBlank { BuildConfig.MODDED_APP_PACKAGE_NAME },
                         0
                     )
+                }
+            }
+        } catch (e: PackageManager.NameNotFoundException) {
+            null
+        }
+    }
+
+    fun getPhoenixInstalled(packageName: String? = prefs.phoenixPackageName) {
+        val pkg = packageName?.takeIf { it.isNotBlank() } ?: return
+        phoenixCurrent = try {
+            when {
+                Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU -> {
+                    context.packageManager.getPackageInfo(
+                        pkg,
+                        PackageManager.PackageInfoFlags.of(0L)
+                    )
+                }
+                else -> {
+                    context.packageManager.getPackageInfo(pkg, 0)
                 }
             }
         } catch (e: PackageManager.NameNotFoundException) {

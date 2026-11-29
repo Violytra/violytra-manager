@@ -79,7 +79,13 @@ class HomeViewModel(
     private fun checkPhoenixFeed() {
         screenModelScope.launch {
             runCatching { phoenixFeedManager.load() }
-                .onSuccess { phoenixChannel = phoenixFeedManager.selectedChannel() }
+                .onSuccess {
+                    phoenixChannel = phoenixFeedManager.selectedChannel()
+                    phoenixChannel?.packageName?.takeIf { it.isNotBlank() }?.let {
+                        prefs.phoenixPackageName = it
+                        installManager.getPhoenixInstalled(it)
+                    }
+                }
                 .onFailure { Log.d("HomeViewModel", "Phoenix feed unavailable: ${it.message}") }
         }
     }

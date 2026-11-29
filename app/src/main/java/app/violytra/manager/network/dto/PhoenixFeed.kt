@@ -15,6 +15,7 @@ data class PhoenixChannel(
     val version: String = "",
     val code: Long = 0,
     val notes: String? = null,
+    @SerialName("package_name") val packageName: String? = null,
     val artifacts: Map<String, PhoenixArtifact> = emptyMap()
 )
 

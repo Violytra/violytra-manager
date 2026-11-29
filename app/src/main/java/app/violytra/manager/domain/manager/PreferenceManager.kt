@@ -12,6 +12,8 @@ class PreferenceManager(context: Context, paths: PathManager) :
 
     var packageName by stringPreference("package_name", BuildConfig.MODDED_APP_PACKAGE_NAME)
 
+    var phoenixPackageName by stringPreference("phoenix_package_name", "")
+
     var appName by stringPreference("app_name", BuildConfig.MOD_NAME)
 
     var moduleVersion by stringPreference("module_version", "")
