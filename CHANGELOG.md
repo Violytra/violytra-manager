@@ -1,3 +1,10 @@
+# [1.3.0-dev.4](https://github.com/Violytra/violytra-manager/compare/v1.3.0-dev.3...v1.3.0-dev.4) (2026-11-29)
+
+
+### Features
+
+* detect Phoenix updates and show update action ([cc6c412](https://github.com/Violytra/violytra-manager/commit/cc6c412b0c4f226a1c5b94cb60859fa0f851ad5c))
+
 # [1.3.0-dev.3](https://github.com/Violytra/violytra-manager/compare/v1.3.0-dev.2...v1.3.0-dev.3) (2026-11-29)
 
 
