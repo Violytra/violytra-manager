@@ -1,3 +1,10 @@
+# [1.3.0-dev.1](https://github.com/Violytra/violytra-manager/compare/v1.2.0...v1.3.0-dev.1) (2026-11-29)
+
+
+### Features
+
+* **settings:** add release channel preference ([9d1d01d](https://github.com/Violytra/violytra-manager/commit/9d1d01da9bea8306b033c3ee0704569e9edf5605))
+
 # [1.2.0](https://github.com/Violytra/violytra-manager/compare/v1.1.0...v1.2.0) (2026-11-29)
 
 
