@@ -43,6 +43,9 @@ jobs:
               run: |
                   echo "${{ secrets.KEYSTORE }}" | base64 --decode > "app/keystore.jks"
 
+            - name: Fetch git notes
+              run: git fetch origin 'refs/notes/*:refs/notes/*' || true
+
             - name: Release
               env:
                   GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
