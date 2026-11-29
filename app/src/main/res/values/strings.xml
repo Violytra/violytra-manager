@@ -97,6 +97,7 @@
     <string name="title_warning">Warning</string>
     <string name="title_dl_failed">Download failed</string>
     <string name="title_logs">Logs</string>
+    <string name="installer_no_logs">No logs yet</string>
     <string name="title_os_libraries">Open source libraries</string>
     <string name="title_libraries">Libraries</string>
 
