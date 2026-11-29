@@ -1,3 +1,10 @@
+# [1.3.0-dev.3](https://github.com/Violytra/violytra-manager/compare/v1.3.0-dev.2...v1.3.0-dev.3) (2026-11-29)
+
+
+### Features
+
+* add Phoenix launch, info, and uninstall actions ([196a912](https://github.com/Violytra/violytra-manager/commit/196a912f52ee4ffe4b4d3480e44f1b3108adad3b))
+
 # [1.3.0-dev.2](https://github.com/Violytra/violytra-manager/compare/v1.3.0-dev.1...v1.3.0-dev.2) (2026-11-29)
 
 
