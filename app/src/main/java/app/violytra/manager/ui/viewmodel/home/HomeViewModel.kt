@@ -113,6 +113,29 @@ class HomeViewModel(
         }
     }
 
+    fun launchPhoenix() {
+        installManager.phoenixCurrent?.let {
+            val intent = context.packageManager.getLaunchIntentForPackage(it.packageName)?.apply {
+                addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+            }
+            context.startActivity(intent)
+        }
+    }
+
+    fun uninstallPhoenix() {
+        installManager.uninstallPhoenix()
+    }
+
+    fun launchPhoenixInfo() {
+        installManager.phoenixCurrent?.let {
+            Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS).apply {
+                addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+                data = Uri.parse("package:${it.packageName}")
+                context.startActivity(this)
+            }
+        }
+    }
+
     private fun autoClearCache() {
         val currentVersion =
             DiscordVersion.fromVersionCode(installManager.current?.versionCode.toString()) ?: return

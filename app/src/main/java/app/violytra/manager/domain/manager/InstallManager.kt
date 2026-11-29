@@ -88,4 +88,24 @@ class InstallManager(
             )
         }
     }
+
+    fun uninstallPhoenix() {
+        phoenixCurrent?.let {
+            val callbackIntent = Intent(context, InstallService::class.java).apply {
+                action = "violytra.actions.ACTION_UNINSTALL"
+            }
+
+            @SuppressLint("UnspecifiedImmutableFlag")
+            val contentIntent = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+                PendingIntent.getService(context, 0, callbackIntent, PendingIntent.FLAG_MUTABLE)
+            } else {
+                PendingIntent.getService(context, 0, callbackIntent, 0)
+            }
+
+            context.packageManager.packageInstaller.uninstall(
+                it.packageName,
+                contentIntent.intentSender
+            )
+        }
+    }
 }

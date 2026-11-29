@@ -183,6 +183,28 @@ class HomeScreen : Screen {
                                     textAlign = TextAlign.Center
                                 )
                             }
+                            AnimatedVisibility(visible = phoenixInstalled != null) {
+                                Row(
+                                    horizontalArrangement = Arrangement.spacedBy(2.dp),
+                                    modifier = Modifier.clip(RoundedCornerShape(16.dp))
+                                ) {
+                                    SegmentedButton(
+                                        icon = Icons.Filled.OpenInNew,
+                                        text = stringResource(R.string.action_launch),
+                                        onClick = { viewModel.launchPhoenix() }
+                                    )
+                                    SegmentedButton(
+                                        icon = Icons.Filled.Info,
+                                        text = stringResource(R.string.action_info),
+                                        onClick = { viewModel.launchPhoenixInfo() }
+                                    )
+                                    SegmentedButton(
+                                        icon = Icons.Filled.Delete,
+                                        text = stringResource(R.string.action_uninstall),
+                                        onClick = { viewModel.uninstallPhoenix() }
+                                    )
+                                }
+                            }
                             Button(
                                 onClick = { viewModel.downloadAndInstallPhoenix {} },
                                 enabled = !viewModel.isInstallingPhoenix,
